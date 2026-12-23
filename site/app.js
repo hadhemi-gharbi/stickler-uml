@@ -390,7 +390,7 @@ function speak(to) {
 $$('[data-lang]').forEach((b) => b.addEventListener('click', () => { speak(b.dataset.lang); try { localStorage.setItem('stickler-lang', b.dataset.lang); } catch { /* private window */ } }));
 let saved = null;
 try { saved = localStorage.getItem('stickler-lang'); } catch { /* private window */ }
-speak(saved === 'fr' || saved === 'en' ? saved : /^fr/i.test(navigator.language) ? 'fr' : 'en');
+speak(saved === 'fr' ? 'fr' : 'en'); // English unless the visitor chose French
 onceSeen($('#show'), () => drawDiagram($('#show>div:not([hidden]) svg')));
 onceSeen($('.duo figure'), () => drawDiagram($('.duo figure svg'), 1500));
 walker($('#walker'), $('.hero'));

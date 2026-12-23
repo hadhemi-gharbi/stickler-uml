@@ -40,7 +40,7 @@ $('#cp').addEventListener('click', async () => {
 });
 let saved = null;
 try { saved = localStorage.getItem('stickler-lang'); } catch { /* private window */ }
-speak(saved === 'fr' || saved === 'en' ? saved : /^fr/i.test(navigator.language) ? 'fr' : 'en');
+speak(saved === 'fr' ? 'fr' : 'en'); // English unless the visitor chose French
 
 $$('[data-mood]').forEach((svg) => {
   const man = stickman(svg, svg.dataset.mood);
