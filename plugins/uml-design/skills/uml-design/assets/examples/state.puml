@@ -1,0 +1,19 @@
+@startuml
+title Order life cycle
+hide empty description
+
+[*] --> Draft
+Draft --> Paid : pay() [authorized]
+Draft --> Cancelled : cancel()
+Paid --> Shipped : ship()
+Paid --> Cancelled : cancel() / refund()
+Shipped --> Delivered : delivery confirmed
+Delivered --> [*]
+Cancelled --> [*]
+
+state Draft {
+  [*] --> Editing
+  Editing --> Checking : submit()
+  Checking --> Editing : [out of stock]
+}
+@enduml

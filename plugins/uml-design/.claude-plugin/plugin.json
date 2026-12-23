@@ -1,0 +1,7 @@
+{
+  "name": "uml-design",
+  "version": "1.0.0",
+  "description": "Design and draw UML diagrams from an idea or from code, then check that they agree with each other.",
+  "license": "MIT",
+  "keywords": ["uml", "plantuml", "diagram", "class-diagram", "sequence-diagram", "architecture", "django"]
+}

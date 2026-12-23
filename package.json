@@ -1,0 +1,27 @@
+{
+  "name": "stickler-uml",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website and plugin of the Stickler UML skill",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && npx wrangler dev",
+    "draw": "node plugins/uml-design/skills/uml-design/scripts/render.mjs plugins/uml-design/skills/uml-design/assets/examples test/django.puml --svg-only --out site/diagrams",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/gabarito": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/red-hat-mono": "^5.3.1",
+    "@plantuml/core": "1.2026.10",
+    "esbuild": "^0.28.2",
+    "fflate": "0.8.4",
+    "html-to-image": "^2.3.3"
+  }
+}

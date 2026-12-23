@@ -1,0 +1,63 @@
+skinparam defaultFontName Inter
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam nodesep 55
+skinparam ranksep 60
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam sequenceMessageAlign center
+hide circle
+hide empty members
+<style>
+root {
+  FontColor #2A0F2B
+  FontSize 13
+  LineColor #7A4B70
+  LineThickness 1.1
+  BackgroundColor #FFFFFF
+}
+document {
+  BackgroundColor #FFFFFF
+  title { FontSize 18; FontStyle bold; FontColor #2A0F2B; LineColor transparent; BackgroundColor transparent }
+}
+arrow { LineColor #7A4B70; FontSize 12; FontColor #4F2C4A }
+element {
+  BackgroundColor #FDF3F4
+  LineColor #7B2A5E
+}
+classDiagram {
+  class { BackgroundColor #FDF3F4; LineColor #7B2A5E; header { FontStyle bold } }
+  package { BackgroundColor #FFFFFF; LineColor #DDBFCB; FontColor #674561 }
+}
+sequenceDiagram {
+  lifeLine { LineColor #B795AB; BackgroundColor #F6C9D0 }
+  participant { BackgroundColor #FDF3F4; LineColor #7B2A5E; FontStyle bold }
+  group { LineColor #DDBFCB; BackgroundColor transparent }
+  groupHeader { BackgroundColor #FBE3E7; FontColor #2A0F2B; LineColor #DDBFCB }
+}
+stateDiagram {
+  start { BackgroundColor #2A0F2B; LineColor #2A0F2B }
+  end { BackgroundColor #2A0F2B; LineColor #2A0F2B }
+  stop { BackgroundColor #2A0F2B; LineColor #2A0F2B }
+  activityBar { BackgroundColor #2A0F2B; LineColor #2A0F2B }
+  state { BackgroundColor #FDF3F4; LineColor #7B2A5E }
+}
+activityDiagram {
+  start { BackgroundColor #2A0F2B; LineColor #2A0F2B }
+  stop { BackgroundColor #2A0F2B; LineColor #2A0F2B }
+  end { BackgroundColor #2A0F2B; LineColor #2A0F2B }
+  activityBar { BackgroundColor #2A0F2B; LineColor #2A0F2B }
+  swimlane { BackgroundColor #FFFFFF; LineColor #DDBFCB; FontStyle bold }
+  activity { BackgroundColor #FDF3F4; LineColor #7B2A5E }
+  diamond { BackgroundColor #E4F2EC; LineColor #075C46 }
+  partition { LineColor #DDBFCB }
+}
+componentDiagram {
+  package { BackgroundColor #FFFFFF; LineColor #B795AB; FontSize 13 }
+  rectangle { BackgroundColor #FFFFFF; LineColor #B795AB; FontSize 13 }
+  node { BackgroundColor #FFFFFF; LineColor #B795AB; FontSize 13 }
+  frame { BackgroundColor #FFFFFF; LineColor #B795AB; FontSize 13 }
+  folder { BackgroundColor #FFFFFF; LineColor #B795AB; FontSize 13 }
+}
+note { BackgroundColor #FBF0D9; LineColor #D9A545; FontSize 12 }
+</style>

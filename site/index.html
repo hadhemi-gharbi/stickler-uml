@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stickler UML</title>
+<meta name="claude:search" content="Website of Stickler, a free skill for Claude that designs and draws UML diagrams and checks that they agree with each other. Visitors reconcile two diagrams that contradict each other, browse seven diagram types, write PlantUML and see it drawn and checked live, and copy the install commands. Powder pink and aubergine page with an animated stick figure mascot, in English and French. UML linter, PlantUML playground.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free skill for Claude that designs and draws your UML diagrams, then checks that they agree with each other.">
+<!--head-->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<header><div class="in">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 64" aria-hidden="true"><g fill="none" stroke="#2a0f2b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="12" r="8.5"/><path d="M20 21v20M8 60l12-19 12 19M5 38l15-11 13-8"/></g></svg>Stickler UML</a>
+  <nav aria-label="Main"><a href="#diagrams" data-i="nav1">Diagrams</a><a href="#workshop" data-i="nav2">Try it</a><a href="#rules" data-i="nav3">Rules</a><a href="#install" data-i="nav4">Install</a><a href="https://github.com/hadhemi-gharbi/stickler-uml">GitHub</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+</div></header>
+<main id="main">
+
+<section class="hero" id="top"><div class="in">
+  <div class="pitch">
+    <h1 data-i="h1">Your UML diagrams should agree with each other</h1>
+    <div><p class="lead" data-i="sub">Stickler is a free skill for Claude. It draws your UML from an idea or from your code, then compares the diagrams and tells you where they contradict each other.</p>
+    <div class="cta"><a class="btn" href="#install" data-i="cta1">Install the skill</a><a class="btn ghost" href="#workshop" data-i="cta2">Try it here</a></div></div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="sheet s-cls"><h2 data-i="sCls">Class diagram</h2>
+      <div class="cls"><b>Order</b><ul class="attrs mono"><li>- number : String</li><li>- status : Status</li></ul>
+      <ul class="mono"><li class="op">+&nbsp;<input id="op1" value="pay" size="6" aria-label="Operation 1 of Order" autocomplete="off" spellcheck="false" maxlength="12">()</li><li class="op">+&nbsp;<input id="op2" value="cancel" size="6" aria-label="Operation 2 of Order" autocomplete="off" spellcheck="false" maxlength="12">()</li><li class="op">+&nbsp;<input id="op3" value="ship" size="6" aria-label="Operation 3 of Order" autocomplete="off" spellcheck="false" maxlength="12">()</li></ul></div>
+      <p class="tip" data-i="tip1">Edit the dotted names, or plug the thread in yourself.</p>
+    </div>
+    <div class="man">
+      <div class="slot"><div class="fine" inert><p id="fine"></p><button class="btn" id="again" type="button">Break it again</button></div>
+        <div id="box" style="position:relative"><div id="note" class="note"><p id="say">The checkout asks Order to refund(), but Order has no operation refund().</p><button class="btn" id="fix" type="button">Add refund() to Order</button></div></div></div>
+      <p class="sr" id="live" role="status"></p>
+      <svg id="man" viewBox="0 0 220 300" aria-hidden="true"></svg>
+      <svg class="bin" id="bin" viewBox="0 0 62 66" aria-hidden="true"><path d="M7 14h48l-6 50H13z" fill="var(--rose-pale)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/><path d="M4 14h54M23 26l3 26M39 26l-3 26" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/></svg>
+    </div>
+    <div class="sheet s-seq"><h2 data-i="sSeq">Sequence diagram</h2>
+      <div class="seq mono"><b>:Checkout</b><b>:Order</b><div class="msg">pay()</div><div class="msg back" data-i="receipt">receipt</div><div class="msg ask" id="ask"><input id="call" value="refund" size="7" aria-label="Operation called on Order" autocomplete="off" spellcheck="false" maxlength="12">()</div><div class="msg back" data-i="done">done</div></div>
+    </div>
+    <svg id="thread" aria-hidden="true"><path/></svg>
+    <div class="plug" id="plug" aria-hidden="true"></div>
+  </div>
+</div></section>
+
+<section class="band" id="diagrams"><div class="in">
+  <h2 data-i="gH">Ask a question, get the right diagram</h2>
+  <p class="lead" data-i="gP">You don't have to know UML by heart. Say what you want to understand and Stickler picks the diagram, writes it and draws it. These seven were drawn by the skill.</p>
+  <div class="pick"><div class="qs" role="tablist" aria-orientation="vertical" id="qs"></div>
+  <div class="show" id="show" role="tabpanel" tabindex="0">
+    <!--diagrams-->
+  </div></div>
+</div></section>
+
+<section class="band code"><div class="in">
+  <h2 data-i="cH">Or start from the code you already have</h2>
+  <p class="lead" data-i="cP">Stickler reads Django models without running the project and turns them into a class diagram. The arrows and multiplicities come from the fields, not from a guess.</p>
+  <div class="duo"><pre tabindex="0"><code>class Order(TimeStamped):
+    class <i>Status</i>(models.TextChoices):
+        DRAFT = "draft", "Draft"
+        PAID = "paid", "Paid"
+
+    status = models.CharField(
+        choices=Status.choices, …)
+    customer = models.<i>ForeignKey</i>(
+        settings.AUTH_USER_MODEL, …)
+    products = models.ManyToManyField(
+        Product, <i>through</i>="OrderLine")
+
+    @property
+    def total(self) -&gt; "Decimal": ...
+
+    def cancel(self): ...
+
+class Invoice(models.Model):
+    order = models.<i>OneToOneField</i>(
+        "shop.Order", …)</code></pre>
+  <figure><!--svg:django--></figure></div>
+  <div class="facts"><div><h3 data-i="f1h">Django</h3><p data-i="f1">Inheritance, abstract models, through tables, choices, custom user and models split over several files.</p></div><div><h3 data-i="f2h">Angular and TypeScript</h3><p data-i="f2">No automatic extraction here: Claude reads the code by following a guide, from the types to the calls.</p></div><div><h3 data-i="f3h">Status fields</h3><p data-i="f3">Claude looks for every place that changes the status and draws the real life cycle, including states nobody can leave.</p></div></div>
+</div></section>
+
+<section class="band lab" id="workshop"><div class="in">
+  <h2 data-i="lH">Try to get one past him</h2>
+  <p class="lead" data-i="lP">This is the skill's own checker and the official PlantUML engine, running in your browser. What you type is sent nowhere.</p>
+  <div class="bar" id="samples"><button type="button" data-s="shop" aria-pressed="true" data-i="s1">Online shop</button><button type="button" data-s="loan" aria-pressed="false" data-i="s2">Library loan</button><button type="button" data-s="uses" aria-pressed="false" data-i="s3">Use cases</button><button type="button" class="go" id="draw" data-i="draw">Draw it</button></div>
+  <div class="bench"><textarea id="src" aria-label="PlantUML source" spellcheck="false" autocapitalize="off"></textarea><div class="board" id="board" aria-live="polite"><p data-i="empty">Press “Draw it” to see the diagrams. The first time, the engine (about 5 MB) has to load.</p></div></div>
+  <div class="verdict"><div class="top"><h3 id="vH" aria-live="polite"></h3><button type="button" class="keep" id="undo" hidden></button></div><ul id="vL"></ul><svg class="bin" id="bin2" viewBox="0 0 62 66" aria-hidden="true"><path d="M7 14h48l-6 50H13z" fill="var(--rose-pale)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/><path d="M4 14h54M23 26l3 26M39 26l-3 26" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/></svg></div>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+  <h2 data-i="rH">Fifteen things he never lets slide</h2>
+  <p class="lead" data-i="rP">Each finding gives the file and the line. It is a question, not an order: if you have a good reason, keep your version and the objection goes in the bin.</p>
+  <div class="sets" id="sets"></div>
+</div></section>
+
+<section class="band get" id="install"><div class="in">
+  <h2 data-i="iH">Install Stickler</h2>
+  <p class="lead" data-i="iP">Free and open source, under the MIT licence. The skill is called uml-design. To draw, it needs Node 20 or later.</p>
+  <div class="ways">
+    <div class="way wide"><h3>Claude Code</h3><p data-i="i1">Type these two commands, one after the other.</p>
+      <div class="cmd"><code>/plugin marketplace add {{SITE}}/<wbr>marketplace.json</code><button type="button" class="copy" data-i="copy">Copy</button></div>
+      <div class="cmd"><code>/plugin install uml-design@stickler-uml</code><button type="button" class="copy" data-i="copy">Copy</button></div>
+      <div class="try"><h3 data-i="tryH">Then ask, in your own words</h3>
+      <div class="cmd"><code data-i="p1">Draw the class diagram of this project</code><button type="button" class="copy" data-i="copy">Copy</button></div>
+      <div class="cmd"><code data-i="p2">Design a booking app for a gym: use cases, classes and the booking sequence</code><button type="button" class="copy" data-i="copy">Copy</button></div>
+      <div class="cmd"><code data-i="p3">Check that the diagrams in docs/uml still match the code</code><button type="button" class="copy" data-i="copy">Copy</button></div></div>
+    </div>
+    <div class="way"><h3 data-i="i2h">Claude app</h3><ol><li><!--zip--></li><li data-i="i2b">In Claude, open the settings and find Skills.</li><li data-i="i2c">Upload the file and turn the skill on.</li></ol></div>
+    <div class="way"><h3 data-i="i3h">Other agents</h3><p data-i="i3">For agents that read the open skills format.</p><div class="cmd"><code>npx skills add {{SITE}}</code><button type="button" class="copy" data-i="copy">Copy</button></div></div>
+  </div>
+</div></section>
+
+<section class="band faq"><div class="in"><h2 data-i="qH">Good questions</h2><div>
+  <details open><summary data-i="q1">Do I need Java?</summary><p data-i="a1">No. Stickler uses the JavaScript version of the official PlantUML engine. You only need Node, and the engine is downloaded once, on the first drawing.</p></details>
+  <details><summary data-i="q2">Are my diagrams sent to a server?</summary><p data-i="a2">Not to a drawing server: the drawing and the checking happen on the machine where the skill runs. Your conversation with Claude works as usual.</p></details>
+  <details><summary data-i="q3">Can I edit the diagrams afterwards?</summary><p data-i="a3">Yes. Each one is a small PlantUML text file next to its SVG and PNG images. You can edit it by hand, follow its changes in Git, and open it in any tool that reads PlantUML.</p></details>
+  <details><summary data-i="q4">Does he find every mistake?</summary><p data-i="a4">No. He finds contradictions and broken notation. Whether a customer may really have two carts is for you to decide. He compares calls with classes, but does not yet compare states with the status values of a class.</p></details>
+  <details><summary data-i="q5">Which languages does he speak?</summary><p data-i="a5">Claude answers in your language and accented names work. The checker's own messages are in English.</p></details>
+</div></div></section>
+</main>
+<svg id="walker" viewBox="0 0 40 54" aria-hidden="true"></svg>
+<footer><div class="in"><span>© 2026 Hadhami Gharbi</span><a href="https://github.com/hadhemi-gharbi/stickler-uml">GitHub</a><a href="https://github.com/hadhemi-gharbi/stickler-uml/blob/main/LICENSE" data-i="lic">MIT licence</a><a href="design.html">Design system</a><a href="https://plantuml.com" data-i="thanks">Drawn with PlantUML</a></div></footer>
+<script type="module" src="app.js"></script>
+</body></html>

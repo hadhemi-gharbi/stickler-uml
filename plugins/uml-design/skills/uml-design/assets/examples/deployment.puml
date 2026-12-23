@@ -1,0 +1,22 @@
+@startuml
+title Online shop - production
+
+node "Laptop or phone" <<device>> {
+  artifact "Angular app" as spa
+}
+node "app-server" <<Linux VM>> {
+  node "Docker" <<execution environment>> {
+    artifact "nginx" as nginx
+    artifact "django-api" as api
+    artifact "worker" as worker
+  }
+}
+node "db-server" <<Linux VM>> {
+  database "PostgreSQL 17" as db
+}
+
+spa --> nginx : HTTPS 443
+nginx --> api : HTTP 8000
+api --> db : TCP 5432
+worker --> db : TCP 5432
+@enduml

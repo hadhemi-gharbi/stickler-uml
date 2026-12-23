@@ -1,0 +1,23 @@
+@startuml
+title Prepare an order
+
+|Customer|
+start
+:Confirm the order;
+|Shop|
+:Check the stock;
+if (Everything in stock?) then (yes)
+  fork
+    :Pack the products;
+  fork again
+    :Print the label;
+  end fork
+  :Hand over to the carrier;
+  :Send the tracking link;
+  stop
+else (no)
+  |Shop|
+  :Tell the customer the delay;
+  stop
+endif
+@enduml

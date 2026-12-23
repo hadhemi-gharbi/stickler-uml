@@ -1,0 +1,55 @@
+@startuml
+title Models: accounts, billing, shop
+
+package "accounts" {
+  class User {
+    + phone : String
+  }
+}
+
+package "billing" {
+  class Invoice {
+    + pdf : File [0..1]
+  }
+}
+
+package "shop" {
+  abstract class TimeStamped {
+    + created_at : DateTime
+  }
+  class Category {
+    + name : String
+  }
+  class Product {
+    + sku : String
+    + price : Decimal
+    + reserve(quantity) : bool
+  }
+  class Order {
+    + status : String
+    + / total : Decimal
+    + cancel()
+  }
+  class OrderLine {
+    + quantity : Integer
+  }
+  enum "Order.Status" as Order_Status {
+    DRAFT
+    PAID
+  }
+}
+
+class Site <<external>>
+
+Invoice "0..1" --> "1" Order : order
+Invoice "0..*" --> "0..1" Site : site
+TimeStamped <|-- Category
+Category "0..*" --> "0..1" Category : parent
+TimeStamped <|-- Product
+Product "0..*" --> "0..*" Category : categories
+TimeStamped <|-- Order
+Order ..> Order_Status
+Order "0..*" --> "1" User : customer
+OrderLine "0..*" --> "1" Order : order
+OrderLine "0..*" --> "1" Product : product
+@enduml

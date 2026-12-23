@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stickler UML design system</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Colours, type, shapes, components and mascot of the Stickler website.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ds">
+<header><div class="in">
+  <a class="logo" href="./"><svg viewBox="0 0 40 64" aria-hidden="true"><g fill="none" stroke="#2a0f2b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="12" r="8.5"/><path d="M20 21v20M8 60l12-19 12 19M5 38l15-11 13-8"/></g></svg>Stickler UML</a>
+  <nav aria-label="Main"><a href="#colour" data-fr="Couleurs">Colour</a><a href="#type" data-fr="Texte">Type</a><a href="#parts" data-fr="Composants">Components</a><a href="#mascot" data-fr="Bonhomme">Mascot</a><a href="#motion" data-fr="Mouvement">Motion</a><a href="#rules" data-fr="Règles">Rules</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+</div></header>
+<main>
+<section class="hero" style="padding-bottom:clamp(40px,6vw,80px)"><div class="in"><h1 data-fr="Le design system de Stickler">The Stickler design system</h1><p class="lead" data-fr="Tout vient du bonhomme bâton : un trait épais, des coins doux, des couleurs qui veulent dire quelque chose. Cette page utilise les vrais styles du site, donc elle ne peut pas mentir.">Everything starts from the stick figure: a thick line, soft corners, and colours that mean something. This page uses the site’s real styles, so it cannot drift from them.</p></div></section>
+
+<section class="band" id="colour"><div class="in"><h2 data-fr="Le vert est d’accord, le rouge ne l’est pas">Green agrees, red does not</h2><p class="lead" data-fr="Le rose, le champagne et l’aubergine font le décor. Le vert et le rouge portent un sens, jamais une décoration. Les contrastes sont calculés ici, en direct.">Rose, champagne and aubergine set the scene. Green and red carry a meaning and never decorate. The contrast ratios are computed live on this page.</p>
+<div class="swatches" id="sw"></div></div></section>
+
+<section class="band get" id="type"><div class="in"><h2 data-fr="Trois voix">Three voices</h2><div class="rows">
+<div><p>Gabarito, 700–800</p><h1 style="font-size:clamp(34px,4.6vw,60px)" data-fr="Il a trouvé une contradiction">He found a contradiction</h1></div>
+<div><p>Hanken Grotesk, 500–700</p><p style="font-size:20px;color:var(--ink);max-width:60ch" data-fr="Le texte courant explique simplement, avec des phrases courtes et des mots que tout le monde connaît.">Body text explains things simply, in short sentences and words everyone knows.</p></div>
+<div><p>Red Hat Mono, 400–700</p><p class="mono" style="font-size:16px;color:var(--ink);overflow-wrap:anywhere">Order "1" *-- "1..*" OrderLine</p></div></div>
+<p class="lead" data-fr="La police à chasse fixe est réservée au code et aux numéros de ligne.">The monospaced face is reserved for code and line numbers.</p></div></section>
+
+<section class="band" id="parts"><div class="in"><h2 data-fr="Les composants">The components</h2><p class="lead" data-fr="Ils fonctionnent : survole, clique, ou parcours-les avec la touche Tab.">They all work: hover, click, or walk through them with the Tab key.</p><div class="rows">
+<div><div><h3 data-fr="Bouton">Button</h3></div><div class="demo"><button class="btn" type="button" data-fr="Installer">Install</button><button class="btn ghost" type="button" data-fr="Essayer">Try it</button></div></div>
+<div><div><h3 data-fr="Choix">Choice</h3></div><div class="demo"><div class="bar lab" id="choice" style="padding-block:16px"><button type="button" aria-pressed="true" data-fr="Boutique">Shop</button><button type="button" aria-pressed="false" data-fr="Prêt">Loan</button></div></div></div>
+<div><div><h3 data-fr="Commande à copier">Command to copy</h3></div><div class="demo"><div class="cmd"><code>/plugin install uml-design@stickler-uml</code><button type="button" id="cp" data-fr="Copier">Copy</button></div></div></div>
+<div><div><h3 data-fr="Question">Question</h3></div><div class="demo"><details><summary data-fr="Est-ce gratuit ?">Is it free?</summary><p data-fr="Oui, sous licence MIT.">Yes, under the MIT licence.</p></details></div></div>
+<div><div><h3 data-fr="Boîte UML">UML box</h3></div><div class="demo"><div class="cls" style="margin:0;width:250px"><b>Order</b><ul class="mono"><li class="op hit">+ refund()</li><li class="op">+ pay()</li></ul></div></div></div>
+</div></div></section>
+
+<section class="band code" id="mascot"><div class="in"><h2 data-fr="Le bonhomme a quatre humeurs">He has four moods</h2><p class="lead" data-fr="Chaque membre est tenu par un ressort. Clique sur lui pour le faire sauter.">Every limb hangs on a spring. Click him to make him jump.</p><div class="moods"><figure><svg data-mood="cross" viewBox="0 0 220 300" aria-hidden="true"></svg><figcaption><h3 data-fr="Contrarié">Displeased</h3><p data-fr="Deux diagrammes se contredisent, et il tient le fil qui pend.">Two diagrams contradict each other, and he holds the loose thread.</p></figcaption></figure><figure><svg data-mood="happy" viewBox="0 0 220 300" aria-hidden="true"></svg><figcaption><h3 data-fr="Ravi">Delighted</h3><p data-fr="Tout concorde. Il saute une fois, puis il se calme.">Everything matches. He jumps once, then settles down.</p></figcaption></figure><figure><svg data-mood="think" viewBox="0 0 220 300" aria-hidden="true"></svg><figcaption><h3 data-fr="Pensif">Thinking</h3><p data-fr="Il lit, ou il attend quelque chose.">He is reading, or waiting for something.</p></figcaption></figure><figure><svg data-mood="hello" viewBox="0 0 220 300" aria-hidden="true"></svg><figcaption><h3 data-fr="Accueillant">Welcoming</h3><p data-fr="Il dit bonjour, ou il montre le chemin.">He says hello, or shows the way.</p></figcaption></figure></div></div></section>
+
+<section class="band" id="motion"><div class="in"><h2 data-fr="Chaque mouvement a une cause">Every movement has a cause</h2><p class="lead" data-fr="Rien ne bouge pour faire joli. Et si le système demande moins d’animations, tout reste lisible sans elles.">Nothing moves just to look pretty. When the system asks for less motion, everything stays readable without it.</p><div class="rows">
+<div><h3 data-fr="Froisser">Crumple</h3><div class="demo"><p style="max-width:58ch;font-size:17px;color:var(--ink)" data-fr="Une objection écartée devient une boule de papier et tombe dans la corbeille. Annuler la déplie, avec ses plis. C’est la seule matière utilisée ici, et elle ne veut dire que ça.">A dismissed objection becomes a ball of paper and lands in the bin. Undo unfolds it, creases included. It is the only material used here, and this is all it means.</p></div></div>
+<div><h3 data-fr="Tracer">Trace</h3><div class="demo"><button class="btn" type="button" id="trace" data-fr="Redessiner">Draw again</button><div class="cls" style="border:0;border-radius:0;margin:0;max-width:none;flex:1 1 380px"><!--svg:usecase--></div></div></div>
+<div><h3 data-fr="Ressort">Spring</h3><div class="demo"><p style="max-width:58ch;font-size:17px;color:var(--ink)" data-fr="Le bonhomme et le fil gardent leur élan : on peut les interrompre à tout moment, ils repartent de là où ils sont.">The figure and the thread keep their momentum: interrupt them at any time and they carry on from where they are.</p></div></div>
+<div><h3 data-fr="Répondre">Respond</h3><div class="demo"><button class="btn ghost" type="button" data-fr="Appuie ici">Press here</button><p data-fr="160 ms, réduction à 97 %">160 ms, down to 97%</p></div></div></div></div></section>
+
+<section class="band" id="rules"><div class="in"><h2 data-fr="Ce qu’on fait, ce qu’on évite">What we do, what we avoid</h2><div class="dos"><div><h3 data-fr="À faire">Do</h3><ul>
+<li data-fr="Remplir des bandes entières de couleur, bord à bord.">Fill whole bands with colour, edge to edge.</li><li data-fr="Garder un contraste d’au moins 4,5 pour le texte.">Keep text contrast at 4.5 or more.</li><li data-fr="Ajouter un mot ou une icône quand une couleur porte un sens.">Add a word or an icon whenever colour carries meaning.</li><li data-fr="Des cibles tactiles de 44 pixels sur téléphone.">Give touch targets 44 pixels on phones.</li></ul></div><div><h3 data-fr="À éviter">Avoid</h3><ul>
+<li data-fr="Les ombres : la profondeur vient du trait et de la couleur.">Shadows: depth comes from line and colour.</li><li data-fr="Les dégradés et les effets de verre.">Gradients and glass effects.</li><li data-fr="Le rouge vif sur le rose : utiliser le rouge profond.">Bright red on rose: use the deep red instead.</li><li data-fr="Une animation sans raison.">Motion without a reason.</li></ul></div></div></div></section>
+</main>
+<footer><div class="in"><span>© 2026 Hadhami Gharbi</span><a href="./" data-fr="Retour au site">Back to the site</a><a href="https://github.com/hadhemi-gharbi/stickler-uml">GitHub</a></div></footer>
+<script type="module" src="design.js"></script>
+</body></html>

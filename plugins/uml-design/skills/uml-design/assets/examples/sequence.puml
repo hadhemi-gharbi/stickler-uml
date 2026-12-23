@@ -1,0 +1,37 @@
+@startuml
+title Pay an order
+autonumber
+
+actor Customer as c
+boundary "Checkout page" as ui
+participant ":Order" as o
+participant ":CardPayment" as p
+participant "Bank API" as bank <<external>>
+
+c -> ui : confirm payment
+activate ui
+ui -> o : pay(method)
+activate o
+create p
+o -> p : <<create>>
+o -> p : authorize()
+activate p
+p -> bank : POST /charges
+activate bank
+alt accepted
+  bank --> p : 201 authorized
+  p --> o : true
+  o -> o : status = PAID
+  o --> ui : payment
+  ui --> c : show receipt
+else refused
+  bank --> p : 402 declined
+  deactivate bank
+  p --> o : false
+  deactivate p
+  o --> ui : PaymentRefused
+  deactivate o
+  ui --> c : ask for another card
+end
+deactivate ui
+@enduml

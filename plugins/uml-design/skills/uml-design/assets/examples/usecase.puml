@@ -1,0 +1,27 @@
+@startuml
+title Online shop - use cases
+left to right direction
+
+actor Visitor as v
+actor Customer as c
+actor "Stock manager" as m
+actor "Bank" as b <<system>>
+
+rectangle "Online shop" {
+  usecase "Browse products" as browse
+  usecase "Place an order" as order
+  usecase "Pay an order" as pay
+  usecase "Sign in" as signin
+  usecase "Apply a voucher" as voucher
+  usecase "Update the stock" as stock
+}
+
+v <|-- c
+v -- browse
+c -- order
+c -- pay
+m -- stock
+pay -- b
+order ..> signin : <<include>>
+voucher ..> order : <<extend>>
+@enduml
