@@ -8,7 +8,8 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 let lang = 'en';
-const L = (en, fr) => (lang === 'fr' ? fr : en);
+const glue = (s) => s.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); // French marks never start a line
+const L = (en, fr) => (lang === 'fr' ? glue(fr) : en);
 
 // ---- the two diagrams that disagree ----
 const stage = $('#stage');
@@ -399,7 +400,7 @@ function words() { // each word of the title rises in turn
 function speak(to) {
   lang = to;
   document.documentElement.lang = to;
-  $$('[data-i]').forEach((e) => { e.innerHTML = (to === 'fr' ? FR : EN)[e.dataset.i] ?? EN[e.dataset.i]; });
+  $$('[data-i]').forEach((e) => { e.innerHTML = to === 'fr' && FR[e.dataset.i] ? glue(FR[e.dataset.i]) : EN[e.dataset.i]; });
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === to));
   words();
   labelTop($('#totop'), to);
@@ -408,7 +409,8 @@ function speak(to) {
 $$('[data-lang]').forEach((b) => b.addEventListener('click', () => { holdPlace(() => speak(b.dataset.lang)); try { localStorage.setItem('stickler-lang', b.dataset.lang); } catch { /* private window */ } }));
 let saved = null;
 try { saved = localStorage.getItem('stickler-lang'); } catch { /* private window */ }
-speak(saved === 'fr' ? 'fr' : 'en'); // English unless the visitor chose French
+const asked = new URLSearchParams(location.search).get('lang'); // a link can choose: ?lang=fr
+speak((asked ?? saved) === 'fr' ? 'fr' : 'en'); // English unless the visitor chose French
 onceSeen($('#show'), () => drawDiagram($('#show>div:not([hidden]) svg')));
 onceSeen($('.duo'), () => { write(); drawDiagram($('.duo figure svg'), 1500); });
 onceSeen($('.ways'), () => deal($$('.way')));
