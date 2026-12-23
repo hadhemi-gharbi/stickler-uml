@@ -204,10 +204,131 @@ export function backToTop(button) {
   addEventListener('scroll', show, { passive: true });
   show();
   button.addEventListener('click', () => {
+    play(button.querySelector('svg'), { transform: ['none', 'translateY(-44px)', 'translateY(44px)', 'none'], offset: [0, 0.45, 0.46, 1] }, { duration: 460 });
     scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
     document.querySelector('.logo').focus({ preventScroll: true }); // the button is about to hide
   });
 }
 export function labelTop(button, lang) {
   button.ariaLabel = button.title = lang === 'fr' ? 'Remonter en haut' : 'Back to top';
+}
+
+// ---- components ----
+const OUT = 'cubic-bezier(.23,1,.32,1)';
+export const play = (el, frames, options, pseudo) => (el && !calm.matches ? el.animate(frames, { easing: OUT, fill: 'backwards', ...options, ...(pseudo && { pseudoElement: pseudo }) }) : null);
+
+// The hover colour of a button spreads from where the pointer came in, and drains to where it leaves.
+export function inkButtons() {
+  const at = (e) => {
+    const b = e.target.closest?.('.btn');
+    if (!b || b.contains(e.relatedTarget)) return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--x', `${e.clientX - r.left}px`);
+    b.style.setProperty('--y', `${e.clientY - r.top}px`);
+  };
+  document.addEventListener('pointerover', at, { passive: true });
+  document.addEventListener('pointerout', at, { passive: true });
+}
+
+// One marker that slides to the chosen item, instead of one highlight per item.
+export function slider(box, chosen, { pad = 0, line = false } = {}) {
+  const mark = document.createElement('span');
+  mark.className = 'mark';
+  mark.setAttribute('aria-hidden', 'true');
+  let placed = false;
+  const place = (glide = true) => {
+    const item = box.querySelector(chosen);
+    if (mark.parentNode !== box) box.prepend(mark);
+    if (!item) { mark.style.opacity = 0; placed = false; return; }
+    const o = box.getBoundingClientRect();
+    const old = mark.getBoundingClientRect();
+    const r = item.getBoundingClientRect();
+    const rect = (q) => ({ transform: `translate(${q.left - o.left - box.clientLeft + box.scrollLeft}px,${q.top - o.top - box.clientTop}px)`, width: `${q.width}px`, height: `${q.height}px` });
+    const to = rect(line ? { left: r.left, top: r.bottom - 8, width: r.width, height: 3 } : { left: r.left - pad, top: r.top - pad, width: r.width + pad * 2, height: r.height + pad * 2 });
+    const from = rect(old);
+    mark.getAnimations().forEach((a) => a.cancel());
+    Object.assign(mark.style, to, { opacity: 1 });
+    if (glide && placed) play(mark, [from, to], { duration: 420, easing: 'cubic-bezier(.3,1.25,.4,1)' });
+    placed = true;
+  };
+  new ResizeObserver(() => place(false)).observe(box);
+  return place;
+}
+
+// "Copy" rolls away, a tick is drawn, then the word comes back.
+export function rollLabel(button, text, tick) {
+  button.style.minWidth = `${button.offsetWidth}px`;
+  const s = document.createElement('span');
+  s.textContent = text;
+  if (tick) {
+    s.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 14 14" aria-hidden="true"><path pathLength="1" d="M1.5 7.5l4 4 7-9"/></svg>');
+    play(s.querySelector('path'), { strokeDasharray: ['1 1', '1 1'], strokeDashoffset: [1, 0] }, { duration: 320, delay: 120 });
+    play(button.closest('.cmd'), { backgroundPosition: ['100% 0', '0% 0'] }, { duration: 700 });
+  }
+  button.replaceChildren(s);
+  play(s, { transform: [`translateY(${tick ? 130 : -130}%)`, 'none'] }, { duration: 320 });
+}
+
+export function wave(flag) {
+  play(flag, { transform: ['none', 'perspective(90px) rotateY(-26deg) skewY(5deg)', 'perspective(90px) rotateY(20deg) skewY(-4deg)', 'perspective(90px) rotateY(-10deg) skewY(2deg)', 'none'] }, { duration: 900, easing: 'ease-in-out' });
+}
+export function flags(box) {
+  const place = slider(box, '[aria-pressed=true] svg', { pad: 5 });
+  box.querySelectorAll('button').forEach((b) => {
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') wave(b.querySelector('svg')); });
+    b.addEventListener('click', () => { requestAnimationFrame(() => place()); wave(b.querySelector('svg')); }); // once the choice is recorded
+  });
+  return place;
+}
+
+// Changing the language changes the length of the page: keep what is being read where it is.
+export function holdPlace(change) {
+  const zone = [...document.querySelectorAll('section')].find((s) => s.getBoundingClientRect().bottom > 120);
+  const inside = zone && ([...zone.querySelectorAll('h2,h3,summary,li,.cmd,textarea')].find((e) => e.getBoundingClientRect().top > 80) ?? zone);
+  const id = inside && [...zone.querySelectorAll(inside.tagName)].indexOf(inside);
+  const before = inside?.getBoundingClientRect().top;
+  change();
+  if (!scrollY || !inside) return;
+  const now = inside === zone ? zone : zone.querySelectorAll(inside.tagName)[id]; // lists may have been written again
+  if (now) scrollBy({ top: now.getBoundingClientRect().top - before, behavior: 'instant' });
+}
+
+// The menu underlines the section being read.
+export function sectionNav(nav) {
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const place = slider(nav, '[aria-current]', { line: true });
+  const zones = links.map((a) => document.querySelector(a.getAttribute('href')));
+  let now = -1;
+  const look = () => {
+    let i = -1;
+    zones.forEach((z, k) => { const r = z.getBoundingClientRect(); if (r.top < innerHeight * 0.4 && r.bottom > innerHeight * 0.25) i = k; });
+    if (i === now) return;
+    now = i;
+    links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    place();
+  };
+  addEventListener('scroll', look, { passive: true });
+  look();
+  return () => place(false);
+}
+
+// A rule: the line is drawn, the mistake is underlined in red pencil, the correction is ticked.
+export function correct(card) {
+  card.querySelectorAll('li').forEach((li, i) => {
+    const t = i * 130;
+    play(li, { transform: ['scaleX(0)', 'none'] }, { duration: 500, delay: t }, '::before');
+    play(li.querySelector('s'), { clipPath: ['inset(0 100% 0 0)', 'inset(0)'] }, { duration: 420, delay: t + 260, easing: 'ease-in-out' }, '::after');
+    const b = li.querySelector('b');
+    play(b, { opacity: [0, 1], transform: ['translateX(-10px)', 'none'] }, { duration: 320, delay: t + 560 });
+    li.querySelectorAll('path').forEach((p) => { p.setAttribute('pathLength', 1); play(p, { strokeDasharray: ['1 1', '1 1'], strokeDashoffset: [1, 0] }, { duration: 300, delay: t + (b?.contains(p) ? 680 : 200) }); });
+  });
+}
+
+// Cards are dealt like sheets of paper.
+export const deal = (cards) => cards.forEach((c, i) => play(c, { transform: [`translateY(70px) rotate(${i % 2 ? 4 : -4}deg)`, 'none'] }, { duration: 750, delay: i * 110 }));
+
+// Code is written line by line.
+export function writeCode(code) {
+  code.innerHTML = code.innerHTML.split('\n').map((l) => `<span class="ln">${l || ' '}</span>`).join('\n');
+  return () => code.querySelectorAll('.ln').forEach((l, i) => play(l, { clipPath: ['inset(0 100% 0 0)', 'inset(0 -5% 0 0)'] }, { duration: 380, delay: i * 60, easing: `steps(${Math.max(4, Math.min(24, l.textContent.trim().length))})` }));
 }

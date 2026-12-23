@@ -93,6 +93,11 @@ Every movement has a cause. Curves: `--ease` `cubic-bezier(.23,1,.32,1)` to ente
 - **Trace**: diagrams draw themselves from top to bottom in about a second. Not on keyboard selection.
 - **Spring**: the mascot and the thread can be interrupted at any time.
 - **Press**: scale to 0.97 in 160ms.
+- **Ink**: the hover colour of a button spreads from the pointer (550ms).
+- **Slide**: one marker moves between choices (420ms), in the menu, gallery, samples and flags.
+- **Correct**: a rule draws its line, underlines the mistake in red, then ticks the correction. Once, when seen.
+- **Write and deal**: code is written line by line, and install cards are dealt like sheets. Once, when seen.
+- While typing, only new objections move.
 - With `prefers-reduced-motion`, movement stops and short fades remain.
 
 ## Do's and Don'ts

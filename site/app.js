@@ -2,7 +2,7 @@ import { lint } from './lib/lint-core.js';
 import { splitBlocks, withTheme, findError } from './lib/shared.js';
 import theme from './lib/theme.js';
 import FR from './fr.js';
-import { backToTop, calm, drawDiagram, labelTop, onceSeen, rope, run, stickman, walker, whileVisible } from './motion.js';
+import { backToTop, calm, correct, deal, drawDiagram, flags, holdPlace, inkButtons, labelTop, play, rollLabel, sectionNav, slider, writeCode, onceSeen, rope, run, stickman, walker, whileVisible } from './motion.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -138,10 +138,13 @@ const Q = [
   ['deployment', 'What runs on which machine?', 'Qu’est-ce qui tourne sur quelle machine ?', 'Deployment', 'Déploiement'],
 ];
 let shown = 0;
-function gallery() {
-  $('#qs').innerHTML = Q.map((q, i) => `<button type="button" role="tab" id="q-${q[0]}" aria-controls="show" aria-selected="${i === shown}" tabindex="${i === shown ? 0 : -1}"><span>${L(q[1], q[2])}</span><span>${L(q[3], q[4])}</span></button>`).join('');
+const markQ = slider($('#qs'), '[aria-selected=true]');
+function gallery(labels) {
+  if (!labels) $$('#qs button').forEach((b, i) => { b.setAttribute('aria-selected', i === shown); b.tabIndex = i === shown ? 0 : -1; });
+  else $('#qs').innerHTML = Q.map((q, i) => `<button type="button" role="tab" id="q-${q[0]}" aria-controls="show" aria-selected="${i === shown}" tabindex="${i === shown ? 0 : -1}"><span>${L(q[1], q[2])}</span><span>${L(q[3], q[4])}</span></button>`).join('');
   $$('#show>div').forEach((d) => { d.hidden = d.dataset.d !== Q[shown][0]; });
   $('#show').setAttribute('aria-labelledby', `q-${Q[shown][0]}`);
+  markQ(!labels);
 }
 const select = (i, keys) => { shown = (i + Q.length) % Q.length; gallery(); $$('#qs button')[shown].focus({ preventScroll: true }); if (!keys) drawDiagram($('#show>div:not([hidden]) svg')); };
 $('#qs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) select($$('#qs button').indexOf(b)); });
@@ -175,9 +178,11 @@ const R = [
 ];
 const NO = '<svg viewBox="0 0 14 14" role="img" aria-label="no"><path d="M2 2l10 10M12 2L2 12"/></svg>';
 const YES = '<svg viewBox="0 0 14 14" role="img" aria-label="yes"><path d="M1.5 7.5l4 4 7-9"/></svg>';
+const seenRules = new Set();
 const rules = () => {
   $('#sets').innerHTML = R.map(([en, fr, list], i) => `<div${i ? '' : ' class="main"'}><h3>${L(en, fr)}</h3><ul>${list.map(([a, b, bad, good]) =>
     `<li>${L(a, b)}${good ? `<code>${bad ? `<s>${NO}${esc(bad)}</s><br>` : ''}<b>${YES}${esc(good)}</b></code>` : ''}</li>`).join('')}</ul></div>`).join('');
+  $$('#sets>div').forEach((c, i) => { if (!seenRules.has(i)) onceSeen(c, () => { seenRules.add(i); correct(c); }); });
 };
 
 // ---- workshop ----
@@ -248,6 +253,7 @@ function check() {
   const list = findings.filter((f) => !kept.has(f.msg));
   count = { none: !diagrams.length, n: list.length };
   $('#undo').hidden = true;
+  let fresh = 0;
   title();
   $('#vL').replaceChildren(...list.map((f) => {
     const li = document.createElement('li');
@@ -265,17 +271,22 @@ function check() {
       src.scrollTop = Math.max(0, (f.line - 6) * 24);
     });
     keep.addEventListener('click', () => throwAway(li, f));
+    if (!known.has(f.msg)) play(li, { transform: ['translateX(-34px) rotate(-1.2deg)', 'none'], opacity: [0, 1] }, { duration: 420, delay: 70 * fresh++ }); // only what is new moves
     return li;
   }));
+  known = new Set(list.map((f) => f.msg));
 }
 // "Keep mine" throws the objection in the bin; Undo brings back the last one.
 const kept = new Set();
 let slips = [];
 let count = { none: true, n: 0 };
+let shownCount = -1;
+let known = new Set();
 function title() {
   const n = count.n;
   $('#vH').textContent = count.none ? L('Nothing to check yet. A diagram goes between @startuml and @enduml.', 'Rien à vérifier. Un diagramme s’écrit entre @startuml et @enduml.')
     : !n ? L('No objection. He is almost disappointed.', 'Rien à redire. Il est presque déçu.') : `${n} objection${n > 1 ? 's' : ''}`;
+  if (count.n !== shownCount) { shownCount = count.n; play($('#vH'), { transform: ['translateY(-9px)', 'none'], opacity: [0.2, 1] }, { duration: 320 }); }
   $('#undo').textContent = L('Undo', 'Annuler');
 }
 async function throwAway(li, f) {
@@ -346,12 +357,14 @@ async function draw(e) {
   }
 }
 let wait;
-src.addEventListener('input', () => { check(); clearTimeout(wait); if (live) wait = setTimeout(() => draw(), 450); $$('#samples [data-s]').forEach((x) => x.setAttribute('aria-pressed', 'false')); });
+src.addEventListener('input', () => { check(); clearTimeout(wait); if (live) wait = setTimeout(() => draw(), 450); $$('#samples [data-s]').forEach((x) => x.setAttribute('aria-pressed', 'false')); markS(); });
+const markS = slider($('#samples'), '[aria-pressed=true]');
 $('#draw').addEventListener('click', draw);
 $('#samples').addEventListener('click', (e) => {
   const b = e.target.closest('[data-s]');
   if (!b) return;
   $$('#samples [data-s]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  markS();
   src.value = S[b.dataset.s];
   src.scrollTop = 0;
   kept.clear();
@@ -361,18 +374,23 @@ $('#samples').addEventListener('click', (e) => {
 src.value = S.shop;
 
 // ---- copy ----
+const back = new Map();
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('.copy');
   if (!b) return;
   const code = b.parentElement.querySelector('code');
-  try { await navigator.clipboard.writeText(code.textContent); b.textContent = L('Copied', 'Copié'); } catch {
+  try { await navigator.clipboard.writeText(code.textContent); rollLabel(b, L('Copied', 'Copié'), true); } catch {
     getSelection().selectAllChildren(code);
-    b.textContent = L('Selected', 'Sélectionné');
+    rollLabel(b, L('Selected', 'Sélectionné'));
   }
-  setTimeout(() => { b.textContent = L('Copy', 'Copier'); }, 1800);
+  clearTimeout(back.get(b));
+  back.set(b, setTimeout(() => rollLabel(b, L('Copy', 'Copier')), 1800));
 });
 
 // ---- language ----
+const write = writeCode($('.duo pre code'));
+const markNav = sectionNav($('header nav'));
+flags($('.lang'));
 const EN = Object.fromEntries($$('[data-i]').map((e) => [e.dataset.i, e.innerHTML]));
 function words() { // each word of the title rises in turn
   const h = $('h1');
@@ -385,13 +403,23 @@ function speak(to) {
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === to));
   words();
   labelTop($('#totop'), to);
-  gallery(); rules(); check(); was = null; hero(); if (stage.classList.contains('ok')) return;
+  gallery(true); rules(); check(); was = null; hero(); markS(false); markNav();
 }
-$$('[data-lang]').forEach((b) => b.addEventListener('click', () => { speak(b.dataset.lang); try { localStorage.setItem('stickler-lang', b.dataset.lang); } catch { /* private window */ } }));
+$$('[data-lang]').forEach((b) => b.addEventListener('click', () => { holdPlace(() => speak(b.dataset.lang)); try { localStorage.setItem('stickler-lang', b.dataset.lang); } catch { /* private window */ } }));
 let saved = null;
 try { saved = localStorage.getItem('stickler-lang'); } catch { /* private window */ }
 speak(saved === 'fr' ? 'fr' : 'en'); // English unless the visitor chose French
 onceSeen($('#show'), () => drawDiagram($('#show>div:not([hidden]) svg')));
-onceSeen($('.duo figure'), () => drawDiagram($('.duo figure svg'), 1500));
+onceSeen($('.duo'), () => { write(); drawDiagram($('.duo figure svg'), 1500); });
+onceSeen($('.ways'), () => deal($$('.way')));
+inkButtons();
+
+// He thinks beside the questions, and greets whoever opens one.
+const sage = stickman($('#sage'), 'think');
+let greet;
+$$('#answers details').forEach((d) => d.addEventListener('toggle', () => { if (!d.open || !heard) return; sage.pose('hello'); clearTimeout(greet); greet = setTimeout(() => sage.pose('think'), 1700); }));
+let heard = false;
+setTimeout(() => { heard = true; }, 600);
+$('#sage').addEventListener('click', () => sage.jump());
 walker($('#walker'), $('.hero'));
 backToTop($('#totop'));

@@ -1,4 +1,4 @@
-import { backToTop, drawDiagram, labelTop, onceSeen, stickman } from './motion.js';
+import { backToTop, drawDiagram, flags, holdPlace, inkButtons, rollLabel, sectionNav, slider, labelTop, onceSeen, stickman } from './motion.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -31,12 +31,16 @@ function speak(to) {
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === to));
   $('#sw').innerHTML = C.map(([t, on, en, fr, a, b, big]) => `<div${big ? ' class="big"' : ''} style="background:var(--${t});color:var(--${on})"><b>${L(en, fr)}</b><span class="mono">${hex(t)}</span><span>${L(a, b)}</span><span>${L('Contrast', 'Contraste')} ${ratio(t, on).toFixed(1).replace('.', L('.', ','))}</span></div>`).join('');
 }
-$$('[data-lang]').forEach((b) => b.addEventListener('click', () => { speak(b.dataset.lang); try { localStorage.setItem('stickler-lang', b.dataset.lang); } catch { /* private window */ } }));
-$('#choice').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) $$('#choice button').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
+$$('[data-lang]').forEach((b) => b.addEventListener('click', () => { holdPlace(() => speak(b.dataset.lang)); try { localStorage.setItem('stickler-lang', b.dataset.lang); } catch { /* private window */ } }));
+const markC = slider($('#choice'), '[aria-pressed=true]');
+const markNav = sectionNav($('header nav'));
+flags($('.lang'));
+inkButtons();
+$('#choice').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { $$('#choice button').forEach((x) => x.setAttribute('aria-pressed', x === b)); markC(); } });
 $('#cp').addEventListener('click', async () => {
   const code = $('#cp').previousElementSibling;
-  try { await navigator.clipboard.writeText(code.textContent); $('#cp').textContent = L('Copied', 'Copié'); } catch { getSelection().selectAllChildren(code); $('#cp').textContent = L('Selected', 'Sélectionné'); }
-  setTimeout(() => { $('#cp').textContent = L('Copy', 'Copier'); }, 1800);
+  try { await navigator.clipboard.writeText(code.textContent); rollLabel($('#cp'), L('Copied', 'Copié'), true); } catch { getSelection().selectAllChildren(code); rollLabel($('#cp'), L('Selected', 'Sélectionné')); }
+  setTimeout(() => rollLabel($('#cp'), L('Copy', 'Copier')), 1800);
 });
 let saved = null;
 try { saved = localStorage.getItem('stickler-lang'); } catch { /* private window */ }
@@ -52,3 +56,4 @@ const sample = $('#motion svg');
 $('#trace').addEventListener('click', () => drawDiagram(sample));
 onceSeen(sample, () => drawDiagram(sample));
 backToTop($('#totop'));
+markNav(); markC(false);
