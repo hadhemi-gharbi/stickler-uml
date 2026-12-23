@@ -197,3 +197,17 @@ export function walker(svg, hero) {
   }
   addEventListener('scroll', () => run(step), { passive: true });
 }
+
+// ---- back to top ----
+export function backToTop(button) {
+  const show = () => button.classList.toggle('on', scrollY > innerHeight * 0.8);
+  addEventListener('scroll', show, { passive: true });
+  show();
+  button.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+    document.querySelector('.logo').focus({ preventScroll: true }); // the button is about to hide
+  });
+}
+export function labelTop(button, lang) {
+  button.ariaLabel = button.title = lang === 'fr' ? 'Remonter en haut' : 'Back to top';
+}

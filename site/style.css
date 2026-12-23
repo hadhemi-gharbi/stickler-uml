@@ -43,10 +43,20 @@ header .in{display:flex;align-items:center;gap:28px;height:68px;padding:0 max(5v
 header nav{display:flex;gap:26px}
 header nav a{text-decoration:none;font-weight:600;padding:12px 0}
 header nav a:hover{text-decoration:underline;text-decoration-thickness:2.5px}
-.lang{display:flex;border:2.5px solid var(--ink);border-radius:var(--r-pill);overflow:hidden;flex:none}
-.lang button{border:0;background:none;color:var(--ink);font:700 15px/1 "Hanken Grotesk",sans-serif;min-width:44px;height:40px;cursor:pointer}
-.lang [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.lang button:focus-visible{outline-offset:-5px}
+.lang{display:flex;gap:2px;flex:none}
+.lang button{border:0;background:none;width:44px;height:44px;padding:0;display:grid;place-items:center;cursor:pointer;border-radius:var(--r-box);transition:transform .16s var(--ease)}
+.lang button:active{transform:scale(.94)}
+.lang svg{width:32px;height:auto;display:block;border-radius:4px;opacity:.55;outline:1.5px solid #2a0f2b40;transition:opacity .2s ease,outline-color .2s ease}
+.lang button:hover svg{opacity:1}
+.lang [aria-pressed=true] svg{opacity:1;outline:3px solid var(--ink);outline-offset:2px}
+.lang button:focus-visible{outline-offset:-1px}
+
+/* back to top */
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:62px;z-index:6;width:50px;height:50px;border-radius:50%;border:var(--stroke) solid var(--ink);background:var(--gold);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .2s ease,transform .3s var(--ease),visibility 0s .2s}
+#totop.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .3s var(--ease)}
+#totop svg{width:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+#totop:active{transform:scale(.95)}
+@media(hover:hover) and (pointer:fine){#totop:hover svg{transform:translateY(-3px)}}
 
 /* hero */
 .hero{background:var(--rose);padding:clamp(20px,2.4vw,34px) max(5vw,18px) 0;overflow:clip}

@@ -77,6 +77,8 @@ Sheets have 14px corners, small boxes 8px, controls are pills. The mascot's limb
 
 - **Button**: aubergine pill, emerald on hover, shrinks to 97% when pressed. The ghost variant is outlined.
 - **Choice**: outlined pill, filled when selected, with `aria-pressed`.
+- **Language**: two flags, outlined when active, with a spoken label.
+- **Back to top**: gold round button, shown after the first screen, above the walker.
 - **Command**: ink bar with a Copy button that says "Copied", or selects the text if copying is refused.
 - **Question**: native `details`, with a plus that folds into a minus.
 - **UML box**: 2.5px outline; a matched operation turns green.

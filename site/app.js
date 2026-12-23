@@ -2,7 +2,7 @@ import { lint } from './lib/lint-core.js';
 import { splitBlocks, withTheme, findError } from './lib/shared.js';
 import theme from './lib/theme.js';
 import FR from './fr.js';
-import { calm, drawDiagram, onceSeen, rope, run, stickman, walker, whileVisible } from './motion.js';
+import { backToTop, calm, drawDiagram, labelTop, onceSeen, rope, run, stickman, walker, whileVisible } from './motion.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -384,6 +384,7 @@ function speak(to) {
   $$('[data-i]').forEach((e) => { e.innerHTML = (to === 'fr' ? FR : EN)[e.dataset.i] ?? EN[e.dataset.i]; });
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === to));
   words();
+  labelTop($('#totop'), to);
   gallery(); rules(); check(); was = null; hero(); if (stage.classList.contains('ok')) return;
 }
 $$('[data-lang]').forEach((b) => b.addEventListener('click', () => { speak(b.dataset.lang); try { localStorage.setItem('stickler-lang', b.dataset.lang); } catch { /* private window */ } }));
@@ -393,3 +394,4 @@ speak(saved === 'fr' || saved === 'en' ? saved : /^fr/i.test(navigator.language)
 onceSeen($('#show'), () => drawDiagram($('#show>div:not([hidden]) svg')));
 onceSeen($('.duo figure'), () => drawDiagram($('.duo figure svg'), 1500));
 walker($('#walker'), $('.hero'));
+backToTop($('#totop'));

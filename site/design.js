@@ -1,4 +1,4 @@
-import { drawDiagram, onceSeen, stickman } from './motion.js';
+import { backToTop, drawDiagram, labelTop, onceSeen, stickman } from './motion.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -26,6 +26,7 @@ const EN = new Map($$('[data-fr]').map((e) => [e, e.textContent]));
 function speak(to) {
   lang = to;
   document.documentElement.lang = to;
+  labelTop($('#totop'), to);
   EN.forEach((en, e) => { e.textContent = to === 'fr' ? e.dataset.fr : en; });
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === to));
   $('#sw').innerHTML = C.map(([t, on, en, fr, a, b, big]) => `<div${big ? ' class="big"' : ''} style="background:var(--${t});color:var(--${on})"><b>${L(en, fr)}</b><span class="mono">${hex(t)}</span><span>${L(a, b)}</span><span>${L('Contrast', 'Contraste')} ${ratio(t, on).toFixed(1).replace('.', L('.', ','))}</span></div>`).join('');
@@ -50,3 +51,4 @@ $$('[data-mood]').forEach((svg) => {
 const sample = $('#motion svg');
 $('#trace').addEventListener('click', () => drawDiagram(sample));
 onceSeen(sample, () => drawDiagram(sample));
+backToTop($('#totop'));
