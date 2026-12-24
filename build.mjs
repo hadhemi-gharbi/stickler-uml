@@ -23,7 +23,7 @@ mkdirSync(`${out}/vendor`, { recursive: true });
 for (const f of ['lint-core.mjs', 'shared.mjs']) cpSync(`${skill}/scripts/${f}`, `${out}/lib/${f.replace('.mjs', '.js')}`);
 writeFileSync(`${out}/lib/theme.js`, `export default ${JSON.stringify(read(`${skill}/assets/theme.puml`).trim())};\n`);
 for (const f of ['plantuml.js', 'viz-global.js', 'LICENSE']) cpSync(`node_modules/@plantuml/core/${f}`, `${out}/vendor/${f === 'LICENSE' ? 'LICENSE.txt' : f}`);
-for (const f of ['style.css', 'app.js', 'motion.js', 'fr.js', 'favicon.svg', 'design.js']) cpSync(`site/${f}`, `${out}/${f}`);
+for (const f of ['style.css', 'app.js', 'motion.js', 'viewer.js', 'fr.js', 'favicon.svg', 'design.js']) cpSync(`site/${f}`, `${out}/${f}`);
 
 mkdirSync(`${out}/fonts`);
 for (const [d, styles] of [['gabarito', ['normal']], ['hanken-grotesk', ['normal']], ['red-hat-mono', ['normal']], ['inter', ['normal', 'italic']]]) {

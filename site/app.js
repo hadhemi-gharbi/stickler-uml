@@ -3,6 +3,7 @@ import { splitBlocks, withTheme, findError } from './lib/shared.js';
 import theme from './lib/theme.js';
 import FR from './fr.js';
 import { backToTop, calm, correct, deal, drawDiagram, flags, holdPlace, inkButtons, labelTop, play, rollLabel, sectionNav, slider, writeCode, onceSeen, rope, run, stickman, walker, whileVisible } from './motion.js';
+import { fileName, framed, labelTools, viewer } from './viewer.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -330,6 +331,7 @@ function safe(svg) { // only shapes and text: no script, no link, no handler
   [el, ...el.querySelectorAll('*')].forEach((x) => [...x.attributes].forEach((a) => { if (/^on|href$/i.test(a.name)) x.removeAttributeNode(a); }));
   return document.importNode(el, true);
 }
+viewer(() => lang === 'fr');
 let turn = 0;
 let live = false;
 async function draw(e) {
@@ -347,12 +349,13 @@ async function draw(e) {
       if (findError(svg)) {
         const e = findError(await toSvg(raw)) ?? { line: 1 };
         out.push(say(L(`Line ${b.start + e.line} is not valid PlantUML${e.source ? `: ${e.source}` : ''}`, `La ligne ${b.start + e.line} n’est pas du PlantUML valide${e.source ? ` : ${e.source}` : ''}`)));
-      } else out.push(safe(svg));
+      } else out.push(framed(safe(svg), fileName(b.lines)));
     }
     if (mine !== turn) return;
     if (!blocks.length || open) out.push(say(L('A diagram goes between @startuml and @enduml.', 'Un diagramme s’écrit entre @startuml et @enduml.')));
     board.replaceChildren(...out);
-    if (e) board.querySelectorAll('svg').forEach((s) => drawDiagram(s, 900));
+    labelTools();
+    if (e) board.querySelectorAll('.shot>svg').forEach((s) => drawDiagram(s, 900));
   } catch {
     if (mine === turn) board.replaceChildren(say(L('The drawing engine could not load. Check your connection and press “Draw it” again. The checker still works.', 'Le moteur de dessin n’a pas pu se charger. Vérifie ta connexion et appuie encore sur « Dessiner ». Le vérificateur, lui, marche toujours.')));
   }
@@ -404,6 +407,7 @@ function speak(to) {
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === to));
   words();
   labelTop($('#totop'), to);
+  labelTools();
   gallery(true); rules(); check(); was = null; hero(); markS(false); markNav();
 }
 $$('[data-lang]').forEach((b) => b.addEventListener('click', () => { holdPlace(() => speak(b.dataset.lang)); try { localStorage.setItem('stickler-lang', b.dataset.lang); } catch { /* private window */ } }));

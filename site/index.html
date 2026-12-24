@@ -125,5 +125,9 @@ class Invoice(models.Model):
 <svg id="walker" viewBox="0 0 40 54" aria-hidden="true"></svg>
 <button type="button" id="totop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
 <footer><div class="in"><span>© 2026 Hadhami Gharbi</span><a href="https://github.com/hadhemi-gharbi/stickler-uml">GitHub</a><a href="https://github.com/hadhemi-gharbi/stickler-uml/blob/main/LICENSE" data-i="lic">MIT licence</a><a href="design.html">Design system</a><a href="https://plantuml.com" data-i="thanks">Drawn with PlantUML</a></div></footer>
+<dialog id="zoom" data-en="Enlarged diagram" data-fr="Diagramme agrandi">
+  <div class="tools"><button type="button" id="zoomOut" data-en="Zoom out" data-fr="Dézoomer">−</button><output id="zoomPct">100%</output><button type="button" id="zoomIn" data-en="Zoom in" data-fr="Zoomer">+</button><button type="button" id="zoomFit" data-en="Fit to screen" data-fr="Voir en entier"><span></span></button><div id="zoomSaves"></div><button type="button" id="zoomShut" data-en="Close" data-fr="Fermer"><span></span></button></div>
+  <div id="zoomPane" tabindex="0" role="group" data-en="Diagram, scroll to move" data-fr="Diagramme, défile pour te déplacer"></div>
+</dialog>
 <script type="module" src="app.js"></script>
 </body></html>
