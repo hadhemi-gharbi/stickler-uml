@@ -1,6 +1,8 @@
 ---
 name: uml-design
 description: Design and draw UML diagrams (class, sequence, use case, state, activity, component, deployment) from an idea, a spec or existing code, as clean SVG/PNG images with editable PlantUML sources, then check that the diagrams agree with each other. Use whenever the user mentions UML, a class/sequence/use-case/state/activity diagram, PlantUML, or wants to model a domain, document an architecture, or turn Django models or TypeScript code into a diagram. En français - conception UML, diagramme de classes, de séquence, de cas d'utilisation, d'états, d'activité, de composants, de déploiement, modélisation, dossier de conception.
+metadata:
+  author: Hadhami Gharbi
 ---
 
 # UML design

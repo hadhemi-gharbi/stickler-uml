@@ -4,6 +4,8 @@
 
 Stickler is a free skill for Claude. It designs and draws UML diagrams from an idea or from your code, then compares them and reports where they contradict each other.
 
+Created by [Hadhami Gharbi](https://hadhamigharbi.dev).
+
 ![Two diagrams that disagree, and a stick figure who noticed](site/og.png)
 
 ```

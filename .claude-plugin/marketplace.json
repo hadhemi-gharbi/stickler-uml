@@ -1,11 +1,12 @@
 {
   "name": "stickler-uml",
-  "owner": { "name": "Stickler UML" },
+  "owner": { "name": "Hadhami Gharbi", "url": "https://hadhamigharbi.dev" },
   "metadata": { "description": "Design and draw UML diagrams from an idea or from code, then check that they agree with each other." },
   "plugins": [
     {
       "name": "uml-design",
       "source": "./plugins/uml-design",
+      "author": { "name": "Hadhami Gharbi", "url": "https://hadhamigharbi.dev" },
       "description": "Design and draw UML diagrams from an idea or from code, then check that they agree with each other."
     }
   ]

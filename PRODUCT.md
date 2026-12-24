@@ -26,6 +26,6 @@ The checker compares diagrams with each other, not only the notation inside one.
 ## Constraints
 
 - French and English on the site. The skill name is English.
-- The author's name appears only in the footer copyright, the licence and the commits; never in the site address or the install commands.
+- The author's name appears in the footer copyright, the licence, the commits, the README and the author field of the skill and the plugin; never in the site address or the install commands.
 - No testimonials and no invented figures.
 - Diagrams are never sent to a drawing server.

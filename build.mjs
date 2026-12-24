@@ -68,8 +68,8 @@ if (!PREVIEW) {
   const archive = zip([['.claude-plugin/plugin.json', strToU8(json(manifest))], ...under(`skills/${NAME}`)]);
   writeFileSync(`${out}/plugin.zip`, archive); // Claude Code
   writeFileSync(`${out}/marketplace.json`, json({
-    name: 'stickler-uml', owner: { name: 'Stickler UML' }, metadata: { description: manifest.description },
-    plugins: [{ name: NAME, description: manifest.description, version: manifest.version, source: { source: 'archive', url: `${SITE}/plugin.zip`, sha256: sha256(archive) } }],
+    name: 'stickler-uml', owner: manifest.author, metadata: { description: manifest.description },
+    plugins: [{ name: NAME, description: manifest.description, version: manifest.version, author: manifest.author, source: { source: 'archive', url: `${SITE}/plugin.zip`, sha256: sha256(archive) } }],
   }));
   const open = zip(files); // other agents
   mkdirSync(`${out}/.well-known/agent-skills`, { recursive: true });

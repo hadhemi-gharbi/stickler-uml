@@ -1,7 +1,8 @@
 {
   "name": "uml-design",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Design and draw UML diagrams from an idea or from code, then check that they agree with each other.",
+  "author": { "name": "Hadhami Gharbi", "url": "https://hadhamigharbi.dev" },
   "license": "MIT",
   "keywords": ["uml", "plantuml", "diagram", "class-diagram", "sequence-diagram", "architecture", "django"]
 }
